@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buckle Up: seat belt warning simulation</title>
+<meta name="claude:search" content="An animated car seat belt warning simulation. Turn the ignition on, fasten the belt, and watch signals flow through NOT and AND gates to a warning LED, with a truth table and demo mode.">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:#12142b;color:#eef0ff;font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:12px}h1{margin:4px 0;font-size:1.6rem;color:#ffd166}
+svg{width:100%;display:block;border-radius:14px;background:#1b1e3d;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{flex:1;min-width:130px;font:600 1rem system-ui;padding:12px;border-radius:10px;border:2px solid #4b4f85;background:#1b1e3d;color:#eef0ff}
+button[aria-pressed=true]{background:#2ec4b6;border-color:#2ec4b6;color:#07211e}
+#msg{font-weight:700;font-size:1.15rem;min-height:1.6em;margin:10px 0}
+table{width:100%;border-collapse:collapse;text-align:center}td,th{border:1px solid #4b4f85;padding:5px}tr.on{background:#ffd166;color:#1b1400}
+text{fill:#eef0ff;font:700 15px system-ui;text-anchor:middle}
+.wire{fill:none;stroke:#555a8c;stroke-width:5}
+.wire.hi{stroke:#ffd166;stroke-dasharray:12 7;animation:f .6s linear infinite}
+@keyframes f{to{stroke-dashoffset:-19}}
+.gate{fill:#2b2f5e;stroke:#8d93d6;stroke-width:3}
+.wheel,.road,.city{animation-play-state:paused}
+.run .wheel{animation:spin .7s linear infinite;animation-play-state:running}
+.wheel{transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.run .road{animation:r .5s linear infinite}@keyframes r{to{transform:translateX(-80px)}}
+.run .city{animation:c 8s linear infinite}@keyframes c{to{transform:translateX(-640px)}}
+.run .car{animation:b .35s ease-in-out infinite alternate}@keyframes b{to{transform:translateY(2px)}}
+.alarm .lamp{animation:bl .6s steps(2) infinite}@keyframes bl{50%{opacity:.15}}
+#car{background:#1b1e3d}#car.day{background:#8fd3ff}
+.day .sun{fill:#ffc300}.day .star{display:none}.day .land{fill:#5da649}
+.run .lane{animation:l .5s linear infinite}@keyframes l{to{stroke-dashoffset:-50}}
+#belt2{stroke-dasharray:290;stroke-dashoffset:290;transition:stroke-dashoffset 1.2s}
+#tongue,#key{transition:transform 1.2s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main>
+<h1>Car Seat Belt Warning System</h1><div>Start the car, then fasten the belt.</div>
+<svg id="car" viewBox="0 0 640 300" role="img" aria-label="Car scene">
+<circle class="sun" cx="560" cy="55" r="26" fill="#fff1c1"/><path class="star" d="M60 40h4M150 70h4M250 30h4M340 60h4M480 25h4" stroke="#fff" stroke-width="4"/>
+<g id="side">
+<g class="city" id="city"></g>
+<rect y="235" width="640" height="65" fill="#2a2c38"/>
+<g class="road" id="road"></g>
+<g class="car">
+<path d="M120 215 V175 Q125 160 160 155 L225 95 Q235 85 255 85 H390 Q410 85 425 100 L480 155 Q530 162 535 185 V215 Z" fill="#ef476f"/>
+<path d="M190 152 L237 101 Q243 96 255 96 H385 Q400 96 410 106 L455 152 Z" fill="#bfe9ff"/>
+<circle cx="310" cy="117" r="14" fill="#c98f65"/><path d="M290 152 Q290 130 310 130 Q332 130 335 152 Z" fill="#3a4a9f"/>
+<path id="belt" d="M294 133 L332 153" stroke="#111" stroke-width="7"/>
+<circle class="lamp" id="dash" cx="410" cy="137" r="9" fill="#555"/>
+<g id="w"><g class="wheel"><circle cx="200" cy="218" r="30" fill="#111"/><path d="M200 192V244M174 218H226" stroke="#ccc" stroke-width="5"/></g><g class="wheel"><circle cx="460" cy="218" r="30" fill="#111"/><path d="M460 192V244M434 218H486" stroke="#ccc" stroke-width="5"/></g></g>
+</g>
+</g>
+<g id="pov" style="display:none">
+<rect class="land" y="130" width="640" height="170" fill="#17301f"/>
+<path d="M290 130H350L620 300H20Z" fill="#444753"/>
+<path class="lane" d="M320 130V300" stroke="#fff" stroke-width="7" stroke-dasharray="30 20"/>
+<g id="trees"></g>
+<path d="M0 0H640V18H0ZM0 0H45L20 220H0ZM640 0H595L620 220H640Z" fill="#15161f"/>
+<path d="M0 215Q320 175 640 215V300H0Z" fill="#23252f"/>
+<circle cx="190" cy="236" r="34" fill="#0d0e14" stroke="#8d93d6" stroke-width="3"/>
+<path id="needle" d="M190 236L168 250" stroke="#ff6b6b" stroke-width="4"/><text id="spd" x="190" y="290">0</text>
+<circle class="lamp" id="dash2" cx="320" cy="233" r="22" fill="#555"/><text x="320" y="277">BELT</text>
+<circle cx="190" cy="330" r="125" fill="none" stroke="#0b0b10" stroke-width="22"/>
+<path id="belt2" d="M640 70L470 300" stroke="#0b0b10" stroke-width="30"/>
+<rect x="452" y="284" width="36" height="16" rx="4" fill="#c1121f"/>
+<g id="tongue"><rect x="-9" y="-12" width="18" height="24" rx="3" fill="#cfd8dc"/></g>
+<circle cx="265" cy="262" r="15" fill="#111" stroke="#ccc"/><g id="key"><rect x="261" y="246" width="8" height="32" rx="3" fill="#ffd166"/></g>
+<rect x="420" y="215" width="150" height="55" rx="8" fill="#111"/><text id="scr" x="495" y="248"></text>
+</g>
+<text id="beep" x="410" y="60" style="fill:#ffd166;font-size:26px;stroke:#3b0a0a;stroke-width:5px;paint-order:stroke"></text>
+</svg>
+<div class="row"><button id="view">View: side</button><button id="time">Mode: night</button></div>
+<div id="msg" aria-live="polite"></div>
+<div class="row"><button id="a" aria-pressed="false"></button><button id="b" aria-pressed="false"></button></div>
+<svg viewBox="0 0 640 240" role="img" aria-label="Logic circuit">
+<path class="wire" id="wa" d="M90 60 H360"/><path class="wire" id="wb" d="M90 180 H160"/>
+<path class="wire" id="wn" d="M260 180 H310 V110 H360"/><path class="wire" id="wo" d="M450 85 H535"/>
+<path class="gate" d="M160 145 L245 180 L160 215 Z"/><circle class="gate" cx="252" cy="180" r="8"/>
+<path class="gate" d="M360 40 H405 A45 45 0 0 1 405 130 H360 Z"/>
+<circle id="glow" cx="565" cy="85" r="48" fill="#ff3b30" opacity="0"/><g class="lamp"><circle id="led" cx="565" cy="85" r="28" fill="#5a2630"/></g>
+<text x="55" y="65">Ignition</text><text x="55" y="185">Belt</text><text x="195" y="185">NOT</text><text x="395" y="90">AND</text><text x="565" y="145">LED</text>
+<text id="va" x="120" y="48"></text><text id="vb" x="120" y="168"></text><text id="vn" x="290" y="168"></text><text id="vo" x="485" y="73"></text>
+</svg>
+<table><thead><tr><th>Ignition</th><th>Belt fastened</th><th>LED</th></tr></thead><tbody id="tt"><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></tbody></table>
+<div class="row" style="margin-top:10px"><button id="story" aria-pressed="false">▶ Play driver story</button><button id="demo" aria-pressed="false">Auto demo</button><button id="snd" aria-pressed="false">Sound off</button></div>
+</main><script>
+const $=id=>document.getElementById(id);let A=0,B=0,demo,story=[],ac,sound=false,k=0;
+let c='';for(let i=0;i<16;i++){const h=50+(i*37)%90;c+=`<rect x="${i*80}" y="${235-h}" width="60" height="${h}" fill="#2c3066"/><rect x="${i*80+12}" y="${247-h}" width="10" height="10" fill="#ffd166"/>`}$('city').innerHTML=c;
+let r='';for(let i=0;i<10;i++)r+=`<rect x="${i*80}" y="264" width="42" height="6" fill="#eee"/>`;$('road').innerHTML=r;
+function beep(){if(!sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.18)}
+setInterval(()=>{if(A&&!B)beep()},700);
+function draw(){const n=B?0:1,o=A&n;
+$('car').classList.toggle('run',!!A);document.body.classList.toggle('alarm',!!o);
+$('belt').style.display=B?'':'none';$('dash').setAttribute('fill',o?'#ff3b30':'#555');$('beep').textContent=o?'BEEP! BEEP!':'';
+[['wa',A],['wb',B],['wn',n],['wo',o]].forEach(([i,v])=>$(i).classList.toggle('hi',!!v));
+$('va').textContent=A;$('vb').textContent=B;$('vn').textContent=n;$('vo').textContent=o;
+$('led').setAttribute('fill',o?'#ff3b30':'#5a2630');$('glow').setAttribute('opacity',o?.3:0);
+$('a').textContent='Ignition: '+(A?'ON':'OFF');$('a').setAttribute('aria-pressed',!!A);
+$('b').textContent=B?'Belt: fastened':'Belt: open';$('b').setAttribute('aria-pressed',!!B);
+$('belt2').style.strokeDashoffset=B?0:290;$('tongue').style.transform=B?'translate(470px,292px)':'translate(615px,105px)';
+$('key').style.transformOrigin='265px 262px';$('key').style.transform='rotate('+(A?90:0)+'deg)';$('dash2').setAttribute('fill',o?'#ff3b30':'#555');
+$('needle').setAttribute('d',A?'M190 236L204 213':'M190 236L168 250');$('spd').textContent=(A?40:0)+' km/h';$('scr').textContent=o?'BUCKLE UP':A?'ALL GOOD':'';
+$('msg').textContent=o?'⚠️ Fasten your seat belt!':A?'✅ Safe to drive':'Car is off';
+[...$('tt').rows].forEach((x,i)=>x.className=i==A*2+B?'on':'')}
+function stop(){story.forEach(clearTimeout);story=[];$('story').setAttribute('aria-pressed',false);clearInterval(demo);demo=0;$('demo').setAttribute('aria-pressed',false)}
+$('a').onclick=()=>{stop();A^=1;draw()};$('b').onclick=()=>{stop();B^=1;draw()};
+let pov=false,day=false;
+$('view').onclick=()=>{pov=!pov;$('side').style.display=pov?'none':'';$('pov').style.display=pov?'':'none';$('view').textContent='View: '+(pov?'driver':'side')};
+$('time').onclick=()=>{day=!day;$('car').classList.toggle('day',day);$('time').textContent='Mode: '+(day?'day':'night')};
+$('story').onclick=()=>{stop();if(!pov)$('view').onclick();$('story').setAttribute('aria-pressed',true);
+const step=(t,a,b,text)=>story.push(setTimeout(()=>{A=a;B=b;draw();$('msg').textContent=text},t));
+step(0,0,0,'1. The driver sits down. Car off.');step(2500,1,0,'2. Key turns: warning on. NOT = 1, AND = 1.');
+step(6500,1,1,'3. Belt clicks in: NOT = 0, warning off.');step(11000,1,1,'4. Driving safely.');step(15000,0,1,'5. Car parked. AND = 0.');
+$('car').scrollIntoView({behavior:'smooth'})};
+const trees=[...Array(10)].map((_,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML='<rect x="-3" y="-30" width="6" height="30" fill="#6b4226"/><circle cy="-42" r="18" fill="#2d8a4e"/>';$('trees').appendChild(g);return{g,z:(i>>1)/5,side:i%2?1:-1}});
+let last=0;function tick(t){const d=Math.min(.05,(t-last)/1000);last=t;for(const o of trees){if(A)o.z=(o.z+d*.35)%1;const k=o.z*o.z;o.g.setAttribute('transform',`translate(${320+o.side*(45+k*420)} ${132+k*130}) scale(${.12+k*2.2})`)}requestAnimationFrame(tick)}requestAnimationFrame(tick);
+$('demo').onclick=()=>{if(demo)return stop();$('demo').setAttribute('aria-pressed',true);const s=[[0,0],[1,0],[1,1],[0,1]];const go=()=>{[A,B]=s[k++%4];draw()};go();demo=setInterval(go,2500)};
+$('snd').onclick=()=>{sound=!sound;if(sound){ac=ac||new AudioContext();ac.resume()}$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound)};
+draw();
+</script></body></html>
