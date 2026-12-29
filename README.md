@@ -1,8 +1,6 @@
-# car-seat-belt-warning-system
-Car seat belt warning system using AND and NOT gates, with an Circuit verse simulation and  animated simulation
 # 🚗 Car Seat Belt Warning System
-
 A simple digital electronics project that warns the driver when the car is **ON** but the seat belt is **not fastened**.
+Car seat belt warning system using AND and NOT gates, with an Circuit verse simulation and  animated simulation
 
 ## 💡 How It Works
 **LED = Ignition AND (NOT Seat Belt)**
@@ -36,5 +34,5 @@ Download `index.html` and open it in a web browser to see the animated car, live
 |---|---|
 | `index.html` | Animated simulation |
 | `circuit.png` | Circuit screenshot |
-| `components.csv` | CSV file of the circuit |
+| `components.csv` | CV file of the circuit |
 | `presentation.pptx` | Project presentation |
