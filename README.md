@@ -1,4 +1,4 @@
-# 🚗 Car Seat Belt Warning System
+# 🚗 Car Seat Belt Warning Indicator
 A simple digital electronics project that warns the driver when the car is **ON** but the seat belt is **not fastened**.
 Car seat belt warning system using AND and NOT gates, with an Circuit verse simulation and  animated simulation
 
