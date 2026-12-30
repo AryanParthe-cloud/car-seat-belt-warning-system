@@ -34,5 +34,5 @@ Download `index.html` and open it in a web browser to see the animated car, live
 |---|---|
 | `index.html` | Animated simulation |
 | `circuit.png` | Circuit screenshot |
-| `components.csv` | CV file of the circuit |
+| `components.csv` | CV file of the circuit Verse |
 | `presentation.pptx` | Project presentation |
